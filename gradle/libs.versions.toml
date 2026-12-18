@@ -57,6 +57,9 @@ mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
 mapstructProcessor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
 # Database
 h2 = { module = "com.h2database:h2", version.ref = "h2" }
+postgresql = { module = "org.postgresql:postgresql" }
+springBootStarterFlyway = { module = "org.springframework.boot:spring-boot-starter-flyway", version.ref = "spring-boot-version" }
+flywayDatabasePostgresql = { module = "org.flywaydb:flyway-database-postgresql" }
 # JUnit
 junitBom = { module = "org.junit:junit-bom", version.ref = "junit-bom" }
 junitJupiter = { module = "org.junit.jupiter:junit-jupiter" }

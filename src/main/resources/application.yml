@@ -11,6 +11,12 @@ server:
   address: 0.0.0.0
   port: ${PORT:8080}
 
+# Схему создают миграции Flyway из db/migration, Hibernate только сверяет с ней модели
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
 ---
 logging:
   level:
@@ -25,7 +31,6 @@ logging:
 
 spring:
   jpa:
-    generate-ddl: true
     show-sql: true
   output:
     ansi:
@@ -41,3 +46,14 @@ logbook:
     style: http
 
 ---
+# Значения по умолчанию совпадают с docker/postgresql.yml. На сервере их заменяют
+# переменные окружения SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME и
+# SPRING_DATASOURCE_PASSWORD
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://localhost:5432/blog
+    username: developer
+    password: password

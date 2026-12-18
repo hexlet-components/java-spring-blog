@@ -2,8 +2,8 @@
 
 ## Required
 
-- Heroku CLI
 - Caddy
+- Docker, for PostgreSQL in the `prod` profile
 
 ## Sources
 
@@ -27,6 +27,15 @@ make dev
 
 make test
 ```
+
+The `dev` profile and the tests use in-memory H2. The `prod` profile connects to PostgreSQL:
+
+```bash
+docker compose -f docker/postgresql.yml up -d
+make start-prod
+```
+
+Connection settings come from `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`, the defaults match `docker/postgresql.yml`. Flyway creates the schema from `src/main/resources/db/migration` in both profiles, and Hibernate only validates the models against it.
 
 ---
 

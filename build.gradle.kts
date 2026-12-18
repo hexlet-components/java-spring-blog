@@ -58,8 +58,11 @@ dependencies {
     implementation(libs.mapstruct)
     annotationProcessor(libs.mapstructProcessor)
 
-    // DB
+    // DB: H2 для разработки и тестов, PostgreSQL в профиле prod, схему ведёт Flyway
+    implementation(libs.springBootStarterFlyway)
     runtimeOnly(libs.h2)
+    runtimeOnly(libs.postgresql)
+    runtimeOnly(libs.flywayDatabasePostgresql)
 
     // Tests
     testImplementation(libs.springBootStarterTest)

@@ -26,6 +26,11 @@ public class DataInitializer implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws Exception {
         var email = "hexlet@example.com";
+        // В постоянной базе данные остаются после перезапуска
+        if (userRepository.findByEmail(email).isPresent()) {
+            return;
+        }
+
         var userData = new User();
         userData.setEmail(email);
         userData.setPasswordDigest("qwerty");
